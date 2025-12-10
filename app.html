@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pencatatan Latihan Gym — Aplikasi</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#99B898">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="topbar">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="logo">GYM</div>
+          <div>
+            <div class="brand-title">Log Latihan</div>
+            <div class="small">Simpan offline — semua di localStorage</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button onclick="window.location='./index.html'" class="btn-ghost">Home</button>
+          <button id="exportBtn" class="btn-ghost" title="Export data">Export</button>
+          <button id="importBtn" class="btn-ghost" title="Import data">Import</button>
+          <input id="importFile" type="file" accept="application/json" style="display:none" />
+        </div>
+      </div>
+
+      <!-- top navigation -->
+      <nav class="top-nav" aria-label="Main navigation">
+        <button class="nav-btn" data-target="formCard">Form</button>
+        <button class="nav-btn" data-target="historySection">Riwayat</button>
+        <button class="nav-btn" data-target="progressChart">Grafik</button>
+        <button class="nav-btn" data-target="gallerySection">Galeri</button>
+        <button class="nav-btn" data-target="timerSection">Timer</button>
+      </nav>
+    </header>
+
+    <section class="card" id="formCard">
+      <div class="card-head">
+        <strong>Tambah / Edit Latihan</strong>
+        <div class="muted-note">Auto-fill beban terakhir bila exercise sama</div>
+      </div>
+
+      <div class="form">
+        <div class="field">
+          <label>Exercise</label>
+          <input id="inputExercise" type="text" placeholder="Contoh: Bench Press" />
+        </div>
+        <div class="form-row">
+          <div class="col">
+            <label>Beban (kg)</label>
+            <input id="inputWeight" type="number" min="0" step="0.5" />
+          </div>
+          <div class="col">
+            <label>Reps</label>
+            <input id="inputReps" type="number" min="0" step="1" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="col">
+            <label>Tanggal</label>
+            <input id="inputDate" type="date" />
+          </div>
+          <div style="width:120px">
+            <label>Volume</label>
+            <div id="calcVolume" class="small value">0</div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="saveBtn" class="btn-primary">Simpan</button>
+          <button id="resetForm" class="btn-ghost">Bersihkan</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="table-card" id="historySection">
+      <div class="card-head">
+        <strong>Riwayat Latihan</strong>
+        <br>
+        <div class="filters">
+          <label class="small">Dari</label>
+          <input id="filterStart" type="date" />
+          <label class="small">Sampai</label>
+          <input id="filterEnd" type="date" />
+          <button id="clearFilters" class="btn-ghost">Reset</button>
+        </div>
+      </div>
+
+      <div style="overflow:auto;margin-top:8px">
+        <table>
+          <thead>
+            <tr><th>Tgl</th><th>Exercise</th><th>Beban</th><th>Reps</th><th>Volume</th><th>Aksi</th></tr>
+          </thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="chart-card">
+      <div class="card-head">
+        <strong>Grafik Progres</strong>
+        <div class="chart-controls">
+          <select id="selectExerciseForChart"><option value="">-- Pilih Exercise --</option></select>
+          <button id="refreshChart" class="btn-ghost">Refresh</button>
+        </div>
+      </div>
+      <canvas id="progressChart"></canvas>
+    </section>
+
+    <section class="card timer-card" id="timerSection">
+      <strong>Timer Istirahat</strong>
+      <div class="timer-row">
+        <input id="restDuration" type="number" min="1" value="60" class="duration-input" />
+        <div style="flex:1">
+          <div id="timerDisplay" class="timer-display">01:00</div>
+          <div class="timer-actions">
+            <button id="startTimer" class="btn-primary">Mulai</button>
+            <button id="resetTimer" class="btn-ghost">Reset</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="gallerySection">
+      <strong>Galeri Foto Progres</strong>
+      <div class="photo-row">
+        <input id="photoFile" type="file" accept="image/*" />
+        <input id="photoNote" type="text" placeholder="Catatan singkat" />
+        <button id="uploadPhoto" class="btn-primary">Unggah</button>
+      </div>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <div class="modal" id="photoModal">
+      <div class="content">
+        <img id="modalImg" src="" alt="" />
+        <div id="modalMeta" class="small"></div>
+      </div>
+    </div>
+
+    <!-- bottom nav removed; navigation is at top -->
+
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
